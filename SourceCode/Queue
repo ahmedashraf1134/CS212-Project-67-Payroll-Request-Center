@@ -1,0 +1,80 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Request {
+    int id;
+    double salary;
+};
+
+class Queue {
+    struct Node {
+        Request data;
+        Node* next;
+    };
+
+    Node *front = NULL, *rear = NULL;
+    int count = 0;
+
+public:
+    void enqueue(Request r) {
+        Node* n = new Node{r, NULL};
+
+        if (!rear) front = rear = n;
+        else {
+            rear->next = n;
+            rear = n;
+        }
+        count++;
+    }
+
+    bool dequeue(Request& r) {
+        if (!front) return false;
+
+        Node* temp = front;
+        r = front->data;
+        front = front->next;
+
+        if (!front) rear = NULL;
+
+        delete temp;
+        count--;
+        return true;
+    }
+
+    bool getFront(Request& r) {
+        if (!front) return false;
+        r = front->data;
+        return true;
+    }
+
+    bool isEmpty() {
+        return front == NULL;
+    }
+
+    int size() {
+        return count;
+    }
+
+    void display() {
+        for (Node* p = front; p; p = p->next)
+            cout << "ID: " << p->data.id
+                 << " Salary: " << p->data.salary << endl;
+    }
+
+    void removeByID(int id) {
+        Queue temp;
+        Request r;
+
+        while (dequeue(r))
+            if (r.id != id) temp.enqueue(r);
+
+        while (temp.dequeue(r))
+            enqueue(r);
+    }
+
+    ~Queue() {
+        Request r;
+        while (dequeue(r));
+    }
+};

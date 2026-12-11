@@ -1,0 +1,63 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+struct Adjustment {
+    int id;
+    double oldSalary;
+    double newSalary;
+};
+
+class Stack {
+    struct Node {
+        Adjustment data;
+        Node* next;
+    };
+
+    Node* top = NULL;
+    int count = 0;
+
+public:
+    void push(Adjustment a) {
+        Node* n = new Node{a, top};
+        top = n;
+        count++;
+    }
+
+    bool pop(Adjustment& a) {
+        if (!top) return false;
+
+        Node* temp = top;
+        a = top->data;
+        top = top->next;
+        delete temp;
+        count--;
+        return true;
+    }
+
+    bool peek(Adjustment& a) {
+        if (!top) return false;
+        a = top->data;
+        return true;
+    }
+
+    bool isEmpty() {
+        return top == NULL;
+    }
+
+    int size() {
+        return count;
+    }
+
+    void display() {
+        for (Node* p = top; p; p = p->next)
+            cout << p->data.id << " "
+                 << p->data.oldSalary << " -> "
+                 << p->data.newSalary << endl;
+    }
+
+    ~Stack() {
+        Adjustment a;
+        while (pop(a));
+    }
+};

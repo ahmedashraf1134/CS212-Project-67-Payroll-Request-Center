@@ -1,0 +1,68 @@
+int main() {
+    LinkedList employees;
+    BST tree;
+
+    int choice;
+    do {
+        cout << "\n===== PAYROLL REQUEST CENTER =====\n";
+        cout << "1. Add Employee\n";
+        cout << "2. Display Employees\n";
+        cout << "3. Search Employee\n";
+        cout << "4. Delete Employee\n";
+        cout << "10. Sort Employees\n";
+        cout << "11. BST Traversal\n";
+        cout << "0. Exit\n";
+        cout << "Choose: ";
+        cin >> choice;
+
+        if (!cin) {
+            cin.clear();
+            cin.ignore(10000, '\n');
+            cout << "Invalid input!\n";
+            continue;
+        }
+
+        switch (choice) {
+
+        case 10: {
+            int n = employees.size();
+            if (!n) {
+                cout << "No Employees!\n";
+                break;
+            }
+
+            Employee* arr = new Employee[n];
+            int i = 0;
+
+            for (LinkedList::Node* p = employees.head;
+                 p; p = p->next)
+                arr[i++] = p->data;
+
+            for (int i = 0; i < n - 1; i++)
+                for (int j = 0; j < n - i - 1; j++)
+                    if (arr[j].id > arr[j + 1].id)
+                        swap(arr[j], arr[j + 1]);
+
+            for (int i = 0; i < n; i++)
+                cout << arr[i].id << " " << arr[i].name << " " << arr[i].salary << endl;
+
+            delete[] arr;
+            break;
+        }
+
+        case 11:
+            tree.display();
+            break;
+
+        case 0:
+            cout << "Goodbye!\n";
+            break;
+
+        default:
+            cout << "Invalid Choice!\n";
+        }
+
+    } while (choice != 0);
+
+    return 0;
+}
